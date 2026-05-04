@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamza Jackets | Premium Wear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #d4af37; /* Gold for Premium Look */
+            --dark-color: #111;
+            --light-color: #fff;
+            --gray-color: #f4f4f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--gray-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: var(--light-color);
+            text-decoration: none;
+            font-weight: 400;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--light-color);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .cta-btn {
+            background: var(--primary-color);
+            color: var(--dark-color);
+            padding: 12px 35px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: var(--light-color);
+            transform: scale(1.05);
+        }
+
+        /* Products Section */
+        .container {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--light-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img {
+            height: 350px;
+            background-color: #ddd;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Footer / Contact Section */
+        footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 60px 5% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 40px;
+        }
+
+        .footer-about h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .footer-contact h3 {
+            margin-bottom: 20px;
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .footer-contact i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+            }
+            nav ul {
+                margin-top: 15px;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">HAMZA<span>JACKETS</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#collection">Collection</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Premium Jackets</h1>
+        <p>Shahdadpur's finest collection of luxury leather and winter wear. Designed for those who lead.</p>
+        <a href="#collection" class="cta-btn">View Collection</a>
+    </section>
+
+    <section class="container" id="collection">
+        <h2 class="section-title">Our Premium Collection</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?auto=format&fit=crop&w=400&q=80" alt="Leather Jacket" class="product-img">
+                <div class="product-info">
+                    <h3>Classic Black Leather</h3>
+                    <p class="price">Rs. 8,500</p>
+                    <button class="cta-btn" style="margin-top:15px; border:none; cursor:pointer;" onclick="orderNow('Classic Black')">Order Now</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=400&q=80" alt="Bomber Jacket" class="product-img">
+                <div class="product-info">
+                    <h3>Vintage Bomber</h3>
+                    <p class="price">Rs. 6,200</p>
+                    <button class="cta-btn" style="margin-top:15px; border:none; cursor:pointer;" onclick="orderNow('Vintage Bomber')">Order Now</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1544022613-e87ce71c8599?auto=format&fit=crop&w=400&q=80" alt="Winter Puffer" class="product-img">
+                <div class="product-info">
+                    <h3>Winter Puffer Luxe</h3>
+                    <p class="price">Rs. 12,000</p>
+                    <button class="cta-btn" style="margin-top:15px; border:none; cursor:pointer;" onclick="orderNow('Winter Puffer')">Order Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h2>Hamza Jackets</h2>
+                <p>We provide high-quality, premium jackets tailored for style and comfort. Every piece is a statement.</p>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Details</h3>
+                <p><i class="fas fa-user"></i> Owner: <strong>Hamza</strong></p>
+                <p><i class="fas fa-map-marker-alt"></i> Hussainia Madarsa Road, Shahdadpur</p>
+                <p><i class="fas fa-phone"></i> 0329-8171935</p>
+                <p><i class="fas fa-envelope"></i> contact@hamzajackets.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Hamza Jackets. All Rights Reserved. Designed for Excellence.
+        </div>
+    </footer>
+
+    <script>
+        /* --- JAVASCRIPT --- */
+        function orderNow(productName) {
+            alert("Thank you for choosing Hamza Jackets!\n\nProduct: " + productName + "\nPlease call 0329-8171935 to confirm your order from Shahdadpur.");
+        }
+
+        // Simple Fade-in effect on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '0.5rem 5%';
+                header.style.background = 'rgba(0,0,0,0.95)';
+            } else {
+                header.style.padding = '1rem 5%';
+                header.style.background = '#111';
+            }
+        });
+    </script>
+</body>
+</html>
